@@ -83,7 +83,9 @@ defmodule JetSkiCrash.Repo.Migrations.CreateLedger do
     create(index(:ledger_entries, [:tenant_id, :account_id, :inserted_at]))
 
     create(
-      constraint(:ledger_entries, :ledger_entries_nonzero_amount, check: "amount_minor_units <> 0")
+      constraint(:ledger_entries, :ledger_entries_nonzero_amount,
+        check: "amount_minor_units <> 0"
+      )
     )
 
     create(
